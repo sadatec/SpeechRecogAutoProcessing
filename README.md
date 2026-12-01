@@ -23,8 +23,8 @@ Shadowing Saverで記録した音声ファイルを音声認識してテキス�
 
 ```bash
 # 1. リポジトリのクローン
-git clone https://github.com
-cd リポジトリ名
+git clone https://github.com/sadatec/SpeechRecogAutoProcessing
+cd SpeechRecogAutoProcessing
 
 # 2. php built-in serverの起動
 php -S localhost:3000
