@@ -1,0 +1,169 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Auto Processing2</title>
+    <!--CSS読み込み-->
+    <link rel="css/stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+  
+  <!-- コメント
+  <p class="no-print-area" media="print" id="space">
+  <p class="no-print-area" media="print" id="copyright">
+  ©プレミアム医学英語教育事務所 2021
+  </p>
+  <p class="no-print-area" media="print" id="attention"> !!本ページはWindowsの<a href="https://www.google.com/chrome/">Chromeブラウザ</a>を必ず利用してください!! </p>
+  -->
+
+  <div class="no-print-area" media="print" class="refTxt">
+     <a> 正解テキスト：</a><input id="refTxt" type="file" accept=".txt,.log" multiple>
+  </div>
+  <div class="no-print-area" media="print" class="importantWords">
+     <a> 重要単語　　：</a><input id="importantWords" type="file" accept=".txt,.log,.key" multiple>
+  </div>
+  <div class="no-print-area" media="print" class="select">
+    <a>音声ファイル：</a><input id="file1" type="file" accept=".mp3,.m4a,.aac,.wav,.flac,.webm" multiple>
+  </div>
+  <div class="no-print-area" media="print" class="checkPrintPDF">
+    <label><input type="checkbox" id="checkPrintPDF" checked>結果のPDF出力</label>
+  </div>
+  <div class="no-print-area" media="print" class="OffsetTxtSound">
+    <label for="txtsoundOffset">テキストとサウンドファイル番号のオフセット:</label>
+    <input type="text" id="txtsoundOffset">
+  </div>
+  <div class="no-print-area" class="hline" media="print"> <hr align="left"  color="#e0e0e0" media="print"></div>
+  <p class="no-print-area" media="print" class="playbtn">
+    <button onclick="play()" id="btnPlay" class="btn active">再生</button>
+    <input type="text" id="filename" style="width:30em;" readonly>
+  </p>
+  
+  <p class="no-print-area" media="print" id="selectLang">
+    <label for="lang">Select language:</label>
+    <select id="lang" title="Lang" class="lang">
+      <option value="en-US">English(US)</option>
+      <option value="en-GB">English(UK)</option>
+      <option value="ja-JP">Japanese</option>
+      <option value="fr-FR">French</option>
+      <option value="de-DE">German</option>
+      <option value="cmn-Hans-CN">Chinese</option>
+      <option value="ko-KR">Korean</option>
+      <option value="sv-SE">Svenska</option>
+    </select>
+  </p>
+  <p class="no-print-area" media="print" id="parButton">
+    <button id="button">●Start Recording</button>
+  </p>
+  <div class="no-print-area" media="print" class="audio">
+    <audio controls id="audiocont" controlslist="nodownload">
+      <source src="">
+      <p>Your browser doesn't support HTML5 audio.</p>
+    </audio>
+  </div>
+  
+  <p class="no-print-area" media="print" id="parSound">
+  <a class="no-print-area" media="print" id="sound"></a>
+  </p>
+    <div class="no-print-area" media="print" class="textresult">
+    <label for="textarea">Recognition Result:<br></label>
+    <textarea readonly rows="10" cols="80" id="textarea"> </textarea>
+    </div>
+    
+  
+   <!-- <div a class="no-print-area" media="print" id="text"></div>-->
+    <div class="no-print-area" media="print" id="speechingTitle"> 
+    <label for="speechingTitle">Intermediate Result:<br></label>
+    <textarea readonly rows="10" cols="80" id="speeching"> </textarea>
+    </div>
+	<!--音声認識スコア計算html 追加開始-->
+<h1 class="no-print-area" media="print">音声認識スコア</h1>
+<span class="no-print-area" media="print">ID：</span><input class="no-print-area" type="text" id="userid" size="25" media="print">
+<span class="no-print-area" media="print">ユニット：</span><input class="no-print-area" type="text" id="unitname" size="25" media="print">
+<div class="no-print-area" class="hline" media="print"> <hr align="left"  color="#e0e0e0" media="print"></div>
+<div class="no-print-area" style="color:#808080" media="print"> ※各入力欄はテキストファイルをドロップできます</div>
+<div class="no-print-area" media="print">正解テキスト：</div>
+<div class="no-print-area" class="reftexts" media="print">
+<textarea class="ref" id="reference" name="ref" cols="60" rows="3"></textarea>
+</div>
+<div class="no-print-area" class="hline" media="print"> <hr align="left"  color="#e0e0e0"></div>
+<div class="no-print-area" media="print">認識結果：</div>
+<div class="no-print-area" class="hyptexts" media="print">
+<textarea class="rcg" id="hypothesis"  name ="hyp" cols="60" rows="3"></textarea>
+</div>
+<div class="no-print-area" class="hline" media="print"> <hr align="left"  color="#e0e0e0"></div>
+<div class="no-print-area" media="print">キーワード：(半角スペース、コンマまたは改行で区切ってください)</div>
+<div class="no-print-area" class="wordtexts" media="print">
+<textarea class="words" id="words"  name ="words" cols="60" rows="3"></textarea>
+</div>
+<button class="no-print-area" id="btnSubmit" type ="submit" media="print">送信</button>
+<button class="no-print-area" id="btnReset" type="reset" media="print">リセット</button>
+<div class="no-print-area" class="hline" media="print"> <hr align="left"  color="#e0e0e0"></div>
+<!-- 結果画面とPDF印刷 -->
+<button class="no-print-area" id="btn2PDF" media="print">PDF保存</button>
+<div class="no-print-area" id="commentarea" media="print">
+<span>コメント:</span><br>
+<textarea id="commentInput" cols="60" rows="3"></textarea>
+</div>
+<div id="pdf_content">
+<div id="date"></div><br>
+<div class="useridresult" id="useridresult" type="text"></div>
+
+<pre class="bgskin" id="commentPrint" type="text"></pre>
+<!--
+<div id="label_ref">正解テキスト:</div>
+<div id="output_ref"></div><br>
+<div id="label_hyp">認識結果:</div>
+<div id="output_hyp"></div><br>
+-->
+<div id="label_comp"> 音声認識スコア: <span class="wrr" id="wrr" type="text"></span></div>
+<div class="response" id="response" type="text"></div><br>
+<div id="label_tablekeywords">キーワード認識結果:<span id="keywordpoints" type="text"></span></div>
+<table id="tablekeywords">
+  <thead id="table-header"></thead>
+  <tbody id="table-body"></tbody>
+</div><!-- pdf_content-->
+
+	<!--音声認識スコア計算html 追加終了-->
+    <!--JavaScript読み込み-->
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script type="text/javascript" src="js/calcwer_funcs.js"></script>
+    <script src="js/SpeechRecog.js"></script>
+    <script src="js/script_multiple.js"></script>
+  </body>
+  
+
+<style>
+@media print{
+  .no-print-area {
+    display: none;
+  }
+}
+.hline {width:30rem;}
+.reftexts {width:30rem;}
+.hyptexts {width:30rem;}
+.wordtexts {width:30rem;}
+textarea.ref{font-size:100%; }
+textarea.rcg{font-size:100%; }
+textarea.words{font-size:100%; }
+textarea#reference{ background-color:#ffff80; }
+textarea#hypothesis{ background-color:#80ffff; }
+textarea#words{ background-color:#ffa0ff; }
+#date {float: right;}
+.bgskin { background-color:#fff2cc;}
+.response {font-size:120%;}
+ins {
+  text-decoration: none;
+  background-color:#27AE60;
+  color:#ffffff; }
+del {
+  background-color:#C0392B;
+  color:#ffffff;}
+thead { background-color:#d0d0d0;}
+th,td { text-align:center; }
+#btn2PDF, #commentarea, #commentPrint, #label_comp, #label_tablekeywords{display:none;}
+<!--
+#btn2PDF, #label_ref, #label_hyp, #label_comp, #label_tablekeywords{display:none;}
+-->
+</style>
+
+</html>
