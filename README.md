@@ -10,15 +10,11 @@ Shadowing Saverで記録した音声ファイルを音声認識してテキス�
 * テキストの正誤、スコアを記載した評価結果をPDF文書にて保存する。
 
 ## 動作環境（前提条件）
-
-このプロジェクトを動かすために必要な環境やバージョンを記載します。
-
 * PHP 8.0 以上
 * Python 3.7 以上
-* 
 
 ## インストール・環境構築
-ローカル環境で動かせるようにするまでの手順をコマンド付きで書きます。ローカルでの実行は、音声認識はできますが、スコア算出、PDF作成ができません。
+所定のサーバーにdeployして実行します。下記記載のローカルでの実行は、音声認識はできますが、スコア算出、PDF作成ができません。
 ```bash
 # 1. リポジトリのクローン
 git clone https://github.com/sadatec/SpeechRecogAutoProcessing
@@ -35,11 +31,12 @@ php -S localhost:3000
 # 自動音声認識ウエブページへのアクセス
 http://localhost:3000
 ```
-初期画面
+### 初期画面
 
 ![dca96cdba29296f964bee520c3fbd4cd.png](./dca96cdba29296f964bee520c3fbd4cd.png)
 
-PDF評価結果
+
+### PDF評価結果の例
 
 ![results.png](./results.png)
 
