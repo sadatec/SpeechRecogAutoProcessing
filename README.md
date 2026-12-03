@@ -43,7 +43,7 @@ PDF生成と同時に保存を自動で行うためには、chromeをキオス�
 ![dca96cdba29296f964bee520c3fbd4cd.png](./dca96cdba29296f964bee520c3fbd4cd.png)
 
 
-### PDF評価結果の例
+### 評価結果の例
 
 ![results.png](./results.png)
 
