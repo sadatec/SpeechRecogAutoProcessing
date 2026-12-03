@@ -34,16 +34,16 @@ http://localhost:3000
 PDF生成と同時に保存を自動で行うためには、chromeをキオスクモードで起動します。
 
 ```bash
-#キオスクプリントモードでの起動
+# キオスクプリントモードでの起動
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing
 ```
 
-### 初期画面
+## 初期画面
 
 ![dca96cdba29296f964bee520c3fbd4cd.png](./dca96cdba29296f964bee520c3fbd4cd.png)
 
 
-### 評価結果の例
+## 評価結果の例
 
 ![results.png](./results.png)
 
