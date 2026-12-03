@@ -18,9 +18,7 @@ Shadowing Saverで記録した音声ファイルを音声認識してテキス�
 * 
 
 ## インストール・環境構築
-
-ローカル環境で動かせるようにするまでの手順をコマンド付きで書きます。
-
+ローカル環境で動かせるようにするまでの手順をコマンド付きで書きます。ローカルでの実行は、音声認識はできますが、スコア算出、PDF作成ができません。
 ```bash
 # 1. リポジトリのクローン
 git clone https://github.com/sadatec/SpeechRecogAutoProcessing
@@ -31,8 +29,7 @@ php -S localhost:3000
 ```
 
 ## 使い方
-
-基本的な実行コマンドや、利用例を記載します。
+ローカル環境でのアクセス方法
 
 ```bash
 # 自動音声認識ウエブページへのアクセス
@@ -42,7 +39,5 @@ http://localhost:3000
 
 
 ## ライセンス
-
-公開リポジトリの場合はライセンスを明記します。
 
 This project is licensed under the MIT License.
