@@ -40,12 +40,8 @@ http://localhost:3000
 ![dca96cdba29296f964bee520c3fbd4cd.png](./dca96cdba29296f964bee520c3fbd4cd.png)
 
 PDF評価結果
+
 ![results.png](./results.png)
-
-
-
-
-
 
 ## ライセンス
 
