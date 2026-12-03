@@ -35,7 +35,16 @@ php -S localhost:3000
 # 自動音声認識ウエブページへのアクセス
 http://localhost:3000
 ```
+初期画面
+
 ![dca96cdba29296f964bee520c3fbd4cd.png](./dca96cdba29296f964bee520c3fbd4cd.png)
+
+PDF評価結果
+![results.png](./result.png)
+
+
+
+
 
 
 ## ライセンス
